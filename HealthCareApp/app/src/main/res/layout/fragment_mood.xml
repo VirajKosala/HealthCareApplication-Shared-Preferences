@@ -1,0 +1,228 @@
+<?xml version="1.0" encoding="utf-8"?>
+<androidx.coordinatorlayout.widget.CoordinatorLayout
+    xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="@color/brand_green_light"
+    tools:context=".ui.mood.MoodFragment">
+
+    <androidx.core.widget.NestedScrollView
+        android:id="@+id/contentScroll"
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:fillViewport="true">
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="vertical"
+            android:padding="16dp">
+
+            <TextView
+                android:id="@+id/titleMood"
+                style="@style/TitleMoodText"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="16dp"
+                android:text="Mood Journal"/>
+
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="16dp"
+                android:text="How are you feeling?"
+                android:textSize="16sp"/>
+
+            <com.google.android.material.card.MaterialCardView
+                android:id="@+id/moodContainerCard"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="16dp"
+                app:cardUseCompatPadding="true"
+                app:cardCornerRadius="12dp"
+                app:strokeColor="@color/brand_green"
+                app:strokeWidth="1dp"
+                app:cardBackgroundColor="@android:color/transparent">
+
+                <GridLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:padding="16dp"
+                    android:background="@drawable/bg_mood_choices"
+                    android:columnCount="2"
+                    android:rowCount="3">
+
+                    <com.google.android.material.button.MaterialButton
+                        android:id="@+id/btnHappy"
+                        style="@style/MoodChoiceOutlined"
+                        android:layout_margin="12dp"
+                        android:text="😊 HAPPY" />
+
+                    <com.google.android.material.button.MaterialButton
+                        android:id="@+id/btnNeutral"
+                        style="@style/MoodChoiceOutlined"
+                        android:layout_margin="12dp"
+                        android:text="😐 NEUTRAL" />
+
+                    <com.google.android.material.button.MaterialButton
+                        android:id="@+id/btnSad"
+                        style="@style/MoodChoiceOutlined"
+                        android:layout_margin="12dp"
+                        android:text="😞 SAD" />
+
+                    <com.google.android.material.button.MaterialButton
+                        android:id="@+id/btnAngry"
+                        style="@style/MoodChoiceOutlined"
+                        android:layout_margin="12dp"
+                        android:text="😠 ANGRY" />
+
+                    <com.google.android.material.button.MaterialButton
+                        android:id="@+id/btnTired"
+                        style="@style/MoodChoiceOutlined"
+                        android:layout_margin="12dp"
+                        android:text="😴 TIRED" />
+
+                    <com.google.android.material.button.MaterialButton
+                        android:id="@+id/btnOther"
+                        style="@style/MoodChoiceOutlined"
+                        android:layout_margin="12dp"
+                        android:text="✨ OTHER" />
+
+                </GridLayout>
+            </com.google.android.material.card.MaterialCardView>
+
+            <com.google.android.material.textfield.TextInputLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="24dp"
+                style="@style/Widget.MaterialComponents.TextInputLayout.OutlinedBox"
+                android:hint="Add a note (optional)">
+                
+                <com.google.android.material.textfield.TextInputEditText
+                    android:id="@+id/moodNoteEdit"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:minHeight="100dp"
+                    android:gravity="top|start"
+                    android:inputType="textMultiLine"/>
+                    
+            </com.google.android.material.textfield.TextInputLayout>
+
+            <!-- Actions: Save (primary) and View Calendar (outlined) stacked vertically -->
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="vertical"
+                android:layout_marginTop="12dp">
+                <com.google.android.material.button.MaterialButton
+                    android:id="@+id/saveMoodButton"
+                    style="@style/Widget.MaterialComponents.Button"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:text="Save"
+                    android:textColor="@android:color/white"
+                    android:backgroundTint="@color/brand_green"
+                    android:paddingVertical="12dp"
+                    app:cornerRadius="12dp"/>
+
+                <com.google.android.material.button.MaterialButton
+                    android:id="@+id/openCalendarButton"
+                    style="@style/Widget.MaterialComponents.Button.OutlinedButton"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="12dp"
+                    android:text="View Calendar"
+                    android:textColor="@color/brand_green"
+                    android:paddingVertical="12dp"
+                    app:cornerRadius="12dp"
+                    app:strokeColor="@color/brand_green"
+                    app:strokeWidth="1dp"/>
+
+                <com.google.android.material.button.MaterialButton
+                    android:id="@+id/openMoodChartsButton"
+                    style="@style/Widget.MaterialComponents.Button.OutlinedButton"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="12dp"
+                    android:text="View Chart"
+                    android:textColor="@color/brand_green"
+                    android:paddingVertical="12dp"
+                    app:cornerRadius="12dp"
+                    app:strokeColor="@color/brand_green"
+                    app:strokeWidth="1dp"/>
+            </LinearLayout>
+
+            <TextView
+                android:id="@+id/recentTitle"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="16dp"
+                android:text="Recent Moods"
+                android:textStyle="bold"
+                android:textSize="18sp"
+                android:textColor="@color/brand_green"/>
+
+            <androidx.recyclerview.widget.RecyclerView
+                android:id="@+id/moodsRecycler"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="8dp"/>
+
+        </LinearLayout>
+    </androidx.core.widget.NestedScrollView>
+
+    <!-- Calendar panel overlay -->
+    <LinearLayout
+        android:id="@+id/calendarPanel"
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:orientation="vertical"
+        android:padding="16dp"
+        android:background="@android:color/white"
+        android:visibility="gone">
+
+        <com.google.android.material.button.MaterialButton
+            android:id="@+id/closeCalendarButton"
+            style="@style/Widget.MaterialComponents.Button"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="24dp"
+            android:layout_marginStart="8dp"
+            android:minHeight="48dp"
+            android:minWidth="96dp"
+            android:paddingHorizontal="16dp"
+            android:paddingVertical="10dp"
+            android:text="Back"
+            android:textAllCaps="false"
+            android:textColor="@android:color/white"
+            android:backgroundTint="@color/brand_green"
+            app:cornerRadius="12dp"/>
+
+        <CalendarView
+            android:id="@+id/moodCalendar"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="8dp"/>
+
+        <TextView
+            android:id="@+id/calendarEntriesTitle"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="8dp"
+            android:text="Entries"
+            android:textStyle="bold"
+            android:textSize="18sp"/>
+
+        <androidx.recyclerview.widget.RecyclerView
+            android:id="@+id/calendarEntriesRecycler"
+            android:layout_width="match_parent"
+            android:layout_height="0dp"
+            android:layout_weight="1"
+            android:layout_marginTop="8dp"/>
+
+    </LinearLayout>
+
+</androidx.coordinatorlayout.widget.CoordinatorLayout>
+
